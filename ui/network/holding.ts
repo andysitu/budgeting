@@ -1,4 +1,5 @@
 import { sendRequest } from './util';
+import { HoldingHistory } from './account';
 
 export interface AddToHolding {
   id: number;
@@ -39,4 +40,8 @@ const editHolding = async (id: number, editHoldingData: EditHoldingData) => {
   });
 };
 
-export { addToHolding, editHolding };
+const fetchHoldingLogs = async (): Promise<HoldingHistory[]> => {
+  return sendRequest('api/holdings/logs', 'GET');
+};
+
+export { addToHolding, editHolding, fetchHoldingLogs };

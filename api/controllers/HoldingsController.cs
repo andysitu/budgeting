@@ -448,4 +448,34 @@ public class HoldingsController : Controller
 
         return Ok(history);
     }
+
+    [Authorize]
+    [HttpGet("logs")]
+    public async Task<ActionResult<List<HoldingHistoryDto>>> GetHoldingLogs()
+    {
+        string? userId = Util.getCurrentUserId(HttpContext);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Unauthorized();
+        }
+
+        var logs = await _context.HoldingLog
+            .Where(log => log.AppUserId == userId)
+            .OrderByDescending(log => log.HistoricalDate ?? log.CreatedAt)
+            .Select(log => new HoldingHistoryDto
+            {
+                id = log.Id,
+                old_shares = log.OldShares,
+                new_shares = log.NewShares,
+                old_price = log.OldPrice,
+                new_price = log.NewPrice,
+                date = log.HistoricalDate ?? log.CreatedAt,
+                created_at = log.CreatedAt,
+                updated_at = log.UpdatedAt,
+                is_historical = log.HistoricalDate.HasValue,
+            })
+            .ToListAsync();
+
+        return Ok(logs);
+    }
 }

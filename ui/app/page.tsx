@@ -4,6 +4,7 @@ import Tabs from './components/tabs';
 import Vendors from './components/pages/Vendors';
 import Accounts from './components/pages/Accounts';
 import HoldingTypes from './components/pages/HoldingTypes';
+import Logs from './components/pages/Logs';
 import Snackbar from './components/dialog/Snackbar';
 import { HoldingTypeListItem, fetchHoldingTypes } from '@/network/holdingType';
 import { addMessage } from '@/lib/features/snackbar/snackbarSlice';
@@ -55,6 +56,7 @@ export default function Home() {
               'Holding types': (
                 <HoldingTypes types={types} onUpdate={refreshTypes} />
               ),
+              Logs: <Logs />,
             }}
           />
         </div>
