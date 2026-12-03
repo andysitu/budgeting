@@ -20,6 +20,10 @@ function Logs() {
     <Table
       columns={[
         {
+          field: 'holding_name',
+          header: 'Name',
+        },
+        {
           field: 'date',
           header: 'Date',
           render: ({ date }) => new Date(date).toLocaleDateString(),

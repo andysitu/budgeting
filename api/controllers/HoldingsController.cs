@@ -37,6 +37,8 @@ public class UpdateHoldingDto
 public class HoldingHistoryDto
 {
     public long id { get; set; }
+
+    public string holding_name { get; set; }
     public decimal old_shares { get; set; }
     public decimal new_shares { get; set; }
     public decimal old_price { get; set; }
@@ -435,6 +437,7 @@ public class HoldingsController : Controller
             .Select(log => new HoldingHistoryDto
             {
                 id = log.Id,
+                holding_name = log.Holding.Name,
                 old_shares = log.OldShares,
                 new_shares = log.NewShares,
                 old_price = log.OldPrice,
@@ -465,6 +468,7 @@ public class HoldingsController : Controller
             .Select(log => new HoldingHistoryDto
             {
                 id = log.Id,
+                holding_name = log.Holding.Name,
                 old_shares = log.OldShares,
                 new_shares = log.NewShares,
                 old_price = log.OldPrice,

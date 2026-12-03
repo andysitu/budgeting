@@ -100,7 +100,6 @@ const AccountsTable = forwardRef(function AccountsTable(
         }
         setHoldingForViewTransactions(newSelectedHolding);
       }
-      console.log('result', accounts);
       setAccounts(accounts);
     } catch (error) {
       // Might not be logged in
