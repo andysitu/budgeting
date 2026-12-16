@@ -129,11 +129,11 @@ public class TransactionsController : Controller
                 {
                     if (active)
                     {
-                        holding.Shares -= toHoldingTrans.Shares;
+                        holding.Shares += toHoldingTrans.Shares;
                     }
                     else
                     {
-                        holding.Shares += toHoldingTrans.Shares;
+                        holding.Shares -= toHoldingTrans.Shares;
                     }
                 }
             }
@@ -147,11 +147,11 @@ public class TransactionsController : Controller
                 {
                     if (active)
                     {
-                        holding.Shares += fromHoldingTrans.Shares;
+                        holding.Shares -= fromHoldingTrans.Shares;
                     }
                     else
                     {
-                        holding.Shares -= fromHoldingTrans.Shares;
+                        holding.Shares += fromHoldingTrans.Shares;
 
                     }
 
