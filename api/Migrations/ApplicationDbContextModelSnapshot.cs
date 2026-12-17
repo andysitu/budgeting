@@ -17,7 +17,7 @@ namespace api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -263,6 +263,10 @@ namespace api.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
 
+                    b.Property<bool>("Settled")
+                        .HasColumnType("boolean")
+                        .HasComment("Whether the payment has been paid or received.");
+
                     b.Property<decimal>("Shares")
                         .HasColumnType("numeric");
 
@@ -392,12 +396,6 @@ namespace api.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<bool>("Settled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true)
-                        .HasComment("Whether the payment has been paid or received.");
 
                     b.Property<long?>("ToHoldingTransactionId")
                         .HasColumnType("bigint");

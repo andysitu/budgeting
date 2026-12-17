@@ -12,8 +12,6 @@ public class Transaction : BaseEntity
     public long? VendorId { get; set; }
     [ForeignKey(nameof(VendorId))]
     public virtual Vendor? Vendor { get; set; }
-    [Comment("Whether the payment has been paid or received.")]
-    public bool Settled { get; set; } = true;
     public virtual ICollection<TransactionItem> TransactionItems { get; set; } = [];
     [Comment("Whether this transaction affects holding balances when settled.")]
     public bool ModifiedHolding { get; set; } = true;

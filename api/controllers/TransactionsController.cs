@@ -1,8 +1,6 @@
 using Budgeting.Models.Transactions;
-
 using Budget.Util;
 using Budgeting.Data;
-using Budgeting.Models.Accounts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -26,6 +24,7 @@ public class HoldingTransactionBaseDto
     public long id { get; set; }
     public decimal shares { get; set; }
     public decimal price { get; set; }
+    public bool settled { get; set; }
     public HoldingDto? holding { get; set; }
 }
 
@@ -86,6 +85,7 @@ public class TransactionsController : Controller
                     id = t.ToHoldingTransaction.Id,
                     shares = t.ToHoldingTransaction.Shares,
                     price = t.ToHoldingTransaction.Price,
+                    settled = t.ToHoldingTransaction.Settled,
                     holding = t.ToHoldingTransaction.Holding == null ? null : new HoldingDto
                     {
                         Id = t.ToHoldingTransaction.Holding.Id,
@@ -100,6 +100,7 @@ public class TransactionsController : Controller
                     id = t.FromHoldingTransaction.Id,
                     shares = t.FromHoldingTransaction.Shares,
                     price = t.FromHoldingTransaction.Price,
+                    settled = t.FromHoldingTransaction.Settled,
                     holding = t.FromHoldingTransaction.Holding == null ? null : new HoldingDto
                     {
                         Id = t.FromHoldingTransaction.Holding.Id,
@@ -117,11 +118,13 @@ public class TransactionsController : Controller
 
     public async Task setTransactionActive(Transaction transaction, bool active)
     {
+        var toHoldingTrans = transaction.ToHoldingTransaction;
+        var fromHoldingTrans = transaction.FromHoldingTransaction;
+
         // Need to undo holdings
-        if (transaction.Settled && transaction.ModifiedHolding)
+        if (transaction.ModifiedHolding)
         {
-            var toHoldingTrans = transaction.ToHoldingTransaction;
-            if (toHoldingTrans != null)
+            if (toHoldingTrans != null && toHoldingTrans.Settled)
             {
                 var holding = await _context.Holdings.FirstOrDefaultAsync(
                     h => h.Id == toHoldingTrans.HoldingId);
@@ -138,8 +141,8 @@ public class TransactionsController : Controller
                 }
             }
 
-            var fromHoldingTrans = transaction.FromHoldingTransaction;
-            if (fromHoldingTrans != null)
+
+            if (fromHoldingTrans != null && fromHoldingTrans.Settled)
             {
                 var holding = await _context.Holdings.FirstOrDefaultAsync(
                     h => h.Id == fromHoldingTrans.HoldingId);

@@ -95,8 +95,6 @@ namespace Budgeting.Data
 
             modelBuilder.Entity<Transaction>(entity =>
             {
-                entity.Property(e => e.Settled).HasDefaultValue(true);
-
                 entity.HasOne(e => e.Vendor)
                     .WithMany(v => v.Transactions)
                     .HasForeignKey(e => e.VendorId)

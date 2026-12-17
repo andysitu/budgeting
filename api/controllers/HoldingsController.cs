@@ -12,6 +12,8 @@ public class HoldingTransferDto
     public long to_holding_id { get; set; }
     public decimal from_shares { get; set; }
     public decimal to_shares { get; set; }
+    public bool from_settled { get; set; } = true;
+    public bool to_settled { get; set; } = true;
 }
 
 public class AddToHoldingDto
@@ -19,6 +21,7 @@ public class AddToHoldingDto
     public decimal? shares { get; set; }
     public decimal? amount { get; set; }
     public bool modify { get; set; } = true;
+    public bool settled { get; set; } = true;
     public string? name { get; set; }
     public string? description { get; set; }
     public DateTime? date { get; set; }
@@ -38,7 +41,7 @@ public class HoldingHistoryDto
 {
     public long id { get; set; }
 
-    public string holding_name { get; set; }
+    public string holding_name { get; set; } = "";
     public decimal old_shares { get; set; }
     public decimal new_shares { get; set; }
     public decimal old_price { get; set; }
@@ -97,8 +100,14 @@ public class HoldingsController : Controller
 
         try
         {
-            fromHolding.Shares -= holdingTransferDto.from_shares;
-            toHolding.Shares += holdingTransferDto.to_shares;
+            if (holdingTransferDto.from_settled)
+            {
+                fromHolding.Shares -= holdingTransferDto.from_shares;
+            }
+            if (holdingTransferDto.to_settled)
+            {
+                toHolding.Shares += holdingTransferDto.to_shares;
+            }
 
             var sourceHoldingTransaction = new HoldingTransaction
             {
@@ -106,6 +115,7 @@ public class HoldingsController : Controller
                 Price = fromHolding.Price,
                 HoldingId = fromHolding.Id,
                 AppUserId = userId,
+                Settled = holdingTransferDto.from_settled,
             };
 
             var destHoldingTransaction = new HoldingTransaction
@@ -114,6 +124,7 @@ public class HoldingsController : Controller
                 Price = toHolding.Price,
                 HoldingId = toHolding.Id,
                 AppUserId = userId,
+                Settled = holdingTransferDto.to_settled,
             };
 
             Transaction t = new()
@@ -178,7 +189,8 @@ public class HoldingsController : Controller
                 HoldingId = toHolding.Id,
                 AppUserId = userId,
                 Shares = shares,
-                Price = price
+                Price = price,
+                Settled = addToHoldingDto.settled
             };
 
             Transaction t = new()
@@ -191,7 +203,7 @@ public class HoldingsController : Controller
                 Description = addToHoldingDto.description ?? "",
             };
 
-            if (addToHoldingDto.modify)
+            if (addToHoldingDto.modify && addToHoldingDto.settled)
             {
                 toHolding.Shares += shares;
             }
@@ -353,6 +365,7 @@ public class HoldingsController : Controller
                 id = holdingTransaction.Id,
                 shares = holdingTransaction.Shares,
                 price = holdingTransaction.Price,
+                settled = holdingTransaction.Settled,
             };
 
             if (holdingTransaction.SourceTransaction != null)
