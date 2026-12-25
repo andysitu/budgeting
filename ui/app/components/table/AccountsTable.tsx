@@ -213,7 +213,7 @@ const AccountsTable = forwardRef(function AccountsTable(
           if (holding.isMonetary) {
             return '-';
           } else {
-            return String(holding.shares);
+            return String(holding.price);
           }
         },
       },
