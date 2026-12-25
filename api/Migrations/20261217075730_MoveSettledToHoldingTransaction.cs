@@ -19,7 +19,7 @@ namespace api.Migrations
                 table: "HoldingTransactions",
                 type: "boolean",
                 nullable: false,
-                defaultValue: false,
+                defaultValue: true,
                 comment: "Whether the payment has been paid or received.");
         }
 

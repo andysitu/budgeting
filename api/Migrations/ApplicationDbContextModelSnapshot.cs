@@ -264,7 +264,9 @@ namespace api.Migrations
                         .HasColumnType("numeric");
 
                     b.Property<bool>("Settled")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
+                        .HasDefaultValue(true)
                         .HasComment("Whether the payment has been paid or received.");
 
                     b.Property<decimal>("Shares")

@@ -87,6 +87,8 @@ namespace Budgeting.Data
 
             modelBuilder.Entity<HoldingTransaction>(entity =>
             {
+                entity.Property(e => e.Settled).HasDefaultValue(true);
+
                 entity.HasOne(ht => ht.Holding)
                     .WithMany(h => h.HoldingTransactions)
                     .HasForeignKey(t => t.HoldingId)
