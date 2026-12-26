@@ -18,6 +18,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useState } from 'react';
 import Tabs from '../../tabs';
+import { roundToDecimal } from '@/lib/common/util';
 
 interface TransactionViewProps {
   holding: Holding | null;
@@ -42,6 +43,7 @@ function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
       setTransactions(transactions);
       setHoldingHistory(history);
     } catch (error) {
+      console.error(`Error encountered: ${error}`);
       setTransactions([]);
       setHoldingHistory([]);
     } finally {
@@ -96,7 +98,7 @@ function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
         transactionRow.push(
           <div key={`from_holding_${id}_${holdingId}`} style={{ flex: 1 }}>
             <div>{`${holding.name ? holding.name : '-'}`}</div>
-            <div>{`Shares: ${shares} | Price: ${price} | Total: ${shares * price}`}</div>
+            <div>{`Shares: ${roundToDecimal(shares)} | Price: ${roundToDecimal(price)} | Total: ${roundToDecimal(shares * price)}`}</div>
           </div>,
         );
       } else {
@@ -119,7 +121,7 @@ function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
         transactionRow.push(
           <div key={`to_holding_${id}_${holdingId}`} style={{ flex: 1 }}>
             <div>{`${holding.name ? holding.name : '-'}`}</div>
-            <div>{`Shares: ${shares} | Price: ${price} | Total: ${shares * price}`}</div>
+            <div>{`Shares: ${roundToDecimal(shares)} | Price: ${roundToDecimal(price)} | Total: ${roundToDecimal(shares * price)}`}</div>
           </div>,
         );
       } else {
