@@ -165,6 +165,11 @@ public class HoldingsController : Controller
 
         if (toHolding == null) return NotFound();
 
+        if (addToHoldingDto.date?.Kind == DateTimeKind.Unspecified)
+        {
+            return BadRequest("Date must include a timezone (for example, 2026-09-28T14:30:00Z).");
+        }
+
         decimal shares = 1;
         decimal price = toHolding.Price;
         if (addToHoldingDto.amount != null & addToHoldingDto.amount != 0)
@@ -195,7 +200,7 @@ public class HoldingsController : Controller
 
             Transaction t = new()
             {
-                Date = DateTime.UtcNow,
+                Date = addToHoldingDto.date?.ToUniversalTime() ?? DateTime.UtcNow,
                 ModifiedHolding = addToHoldingDto.modify,
                 ToHoldingTransaction = destHoldingTransaction,
                 AppUserId = userId,
