@@ -22,7 +22,7 @@ import { faTrashCan } from '@fortawesome/free-regular-svg-icons';
 import ConfirmOrCancel from '../icons/ConfirmOrCancel';
 import { useDispatch } from 'react-redux';
 import { addMessage } from '@/lib/features/snackbar/snackbarSlice';
-import { stringSorter, useMount } from '@/lib/common/util';
+import { roundToDecimal, stringSorter, useMount } from '@/lib/common/util';
 import AddAccountDialog from '../dialog/AddAccountDialog';
 import TransactionView from './component/TransactionView';
 import AddToHoldingDialog from '../dialog/AddToHoldingDialog';
@@ -213,11 +213,17 @@ const AccountsTable = forwardRef(function AccountsTable(
           if (holding.isMonetary) {
             return '-';
           } else {
-            return String(holding.price);
+            return String(roundToDecimal(holding.price));
           }
         },
       },
-      { field: 'shares', header: 'Shares', cellStyle: { width: '80px' } },
+      {
+        field: 'shares',
+        header: 'Shares',
+        cellStyle: { width: '80px' },
+        render: (holding: Holding) =>
+          String(roundToDecimal(holding.shares)),
+      },
       {
         field: '',
         header: 'Total',

@@ -28,4 +28,15 @@ const stringSorter = (a?: string, b?: string) => {
   return 0;
 };
 
-export { isEmptyObject, useMount, generateUUID, stringSorter };
+const roundToDecimal = (value: number, decimals = 2) => {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
+};
+
+export {
+  isEmptyObject,
+  useMount,
+  generateUUID,
+  stringSorter,
+  roundToDecimal,
+};
