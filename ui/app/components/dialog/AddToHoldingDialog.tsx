@@ -69,6 +69,7 @@ function AddToHoldingDialog({
 
     const data: AddToHolding = {
       id: holding.id,
+      name,
       shares: sharesValue,
       amount: amountValue,
       description,
