@@ -376,18 +376,12 @@ const AccountsTable = forwardRef(function AccountsTable(
     const fromHolding = findHoldingById(selectedIdFromTransfer);
     const sharesFromHolding = fromHolding?.shares ?? 0;
 
-    const toHolding = findHoldingById(selectedIdToTransfer);
-
-    if (sharesFromHolding < sharesToTransferFrom) {
+    if (!(sharesToTransferFrom > 0) || !(sharesToTransferTo > 0)) {
+      return dispatch(addMessage('Shares to transfer must be greater than 0'));
+    } else if (sharesFromHolding < sharesToTransferFrom) {
       return dispatch(
         addMessage(
           `There are not enough shares in the holding ${fromHolding?.name}`,
-        ),
-      );
-    } else if (!(sharesToTransferTo > 0)) {
-      return dispatch(
-        addMessage(
-          `There are not enough shares in the holding ${toHolding?.name}`,
         ),
       );
     }

@@ -87,7 +87,12 @@ public class HoldingsController : Controller
             return NotFound();
         }
 
-        if (holdingTransferDto.from_shares > fromHolding.Shares)
+        if (holdingTransferDto.from_shares <= 0)
+        {
+            return BadRequest("Need a positive shares to transfer out of the holding");
+        }
+        // Unsettled transfers don't affect the balance yet, so they can exceed it.
+        else if (holdingTransferDto.from_settled && holdingTransferDto.from_shares > fromHolding.Shares)
         {
             return BadRequest("Not enough shares to transfer out of the holding");
         }
