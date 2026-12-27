@@ -1,12 +1,12 @@
-import { useRef, useState } from "react";
-import Dialog from "./Dialog";
-import TextListItem from "../inputs/TextLisItem";
-import { Holding } from "@/network/account";
-import CheckboxListItem from "../inputs/CheckboxListItem";
-import { addToHolding, AddToHolding } from "@/network/holding";
-import { useDispatch } from "react-redux";
-import { addMessage } from "@/lib/features/snackbar/snackbarSlice";
-import DateTimeListItem from "../inputs/DateTimeListItem";
+import { useRef, useState } from 'react';
+import Dialog from './Dialog';
+import TextListItem from '../inputs/TextLisItem';
+import { Holding } from '@/network/account';
+import CheckboxListItem from '../inputs/CheckboxListItem';
+import { addToHolding, AddToHolding } from '@/network/holding';
+import { useDispatch } from 'react-redux';
+import { addMessage } from '@/lib/features/snackbar/snackbarSlice';
+import DateTimeListItem from '../inputs/DateTimeListItem';
 
 interface AddHoldingDialogProps {
   holding?: Holding;
@@ -23,48 +23,48 @@ function AddToHoldingDialog({
 }: AddHoldingDialogProps) {
   const dispatch = useDispatch();
 
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [shares, setShares] = useState<number | "">("");
-  const [amount, setAmount] = useState<number | "">("");
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [shares, setShares] = useState<number | ''>('');
+  const [amount, setAmount] = useState<number | ''>('');
   const [modifyHolding, setModifHolding] = useState(true);
 
-  const [dateStr, setDateStr] = useState("");
-  const [timeStr, setTimeStr] = useState("");
+  const [dateStr, setDateStr] = useState('');
+  const [timeStr, setTimeStr] = useState('');
 
   const [loading, setLoading] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const resetDialog = () => {
-    setName("");
-    setDescription("");
-    setShares("");
-    setAmount("");
+    setName('');
+    setDescription('');
+    setShares('');
+    setAmount('');
   };
 
   const handleSubmit = async () => {
     const id = holding?.id;
     if (holding == null || id == null) return;
 
-    const sharesValue = shares == "" ? undefined : shares,
-      amountValue = amount == "" ? undefined : amount;
+    const sharesValue = shares == '' ? undefined : shares,
+      amountValue = amount == '' ? undefined : amount;
 
     const validShares = sharesValue && sharesValue > 0,
       validAmount = amountValue && amountValue > 0;
 
     if (!validShares && !validAmount) {
-      return dispatch(addMessage("Please enter a valid amount or shares"));
+      return dispatch(addMessage('Please enter a valid amount or shares'));
     } else if (validShares && validAmount) {
       return dispatch(
         addMessage(
-          "Please either enter a valid amount or shares, but not both.",
+          'Please either enter a valid amount or shares, but not both.',
         ),
       );
     } else if (!timeStr) {
-      return dispatch(addMessage("Time is missing"));
+      return dispatch(addMessage('Time is missing'));
     } else if (!dateStr) {
-      return dispatch(addMessage("Date is missing"));
+      return dispatch(addMessage('Date is missing'));
     }
 
     const data: AddToHolding = {
@@ -74,7 +74,7 @@ function AddToHoldingDialog({
       amount: amountValue,
       description,
       modifyHolding,
-      date: new Date(dateStr + " " + timeStr),
+      date: new Date(dateStr + ' ' + timeStr),
     };
 
     try {
@@ -85,7 +85,7 @@ function AddToHoldingDialog({
       onAdd(response);
       resetDialog();
     } catch (error) {
-      console.error("Error adding to holding", error);
+      console.error('Error adding to holding', error);
     } finally {
       setLoading(false);
     }
@@ -93,7 +93,7 @@ function AddToHoldingDialog({
 
   return (
     <Dialog
-      title={`Add to Holding ${holding?.name ?? ""}`}
+      title={`Add to Holding ${holding?.name ?? ''}`}
       loading={loading}
       open={open}
       onClose={onClose}
@@ -102,14 +102,14 @@ function AddToHoldingDialog({
       }}
       onReset={resetDialog}
       focusInput={nameInputRef?.current}
-      containerStyle={{ minWidth: "600px" }}
+      containerStyle={{ minWidth: '600px' }}
     >
       <TextListItem
         value={name}
         label="Name"
         onChange={(value: string) => setName(value)}
         type="text"
-        containerStyle={{ marginBottom: "12px" }}
+        containerStyle={{ marginBottom: '12px' }}
         ref={nameInputRef}
       />
       <TextListItem
@@ -117,42 +117,42 @@ function AddToHoldingDialog({
         label="Description"
         onChange={(value: string) => setDescription(value)}
         type="text"
-        containerStyle={{ marginBottom: "12px" }}
+        containerStyle={{ marginBottom: '12px' }}
       />
       <TextListItem
         value={shares}
         label="Shares"
         onChange={(value: string) => {
-          if (value == "") {
+          if (value == '') {
             setShares(value);
           } else if (Number(value) > 0) {
             setShares(Number(value));
           }
         }}
         type="number"
-        containerStyle={{ marginBottom: "12px" }}
+        containerStyle={{ marginBottom: '12px' }}
       />
       <TextListItem
         value={amount}
         label="Amount"
         onChange={(value: string) => {
-          if (value == "") {
+          if (value == '') {
             setAmount(value);
           } else if (Number(value) > 0) {
             setAmount(Number(value));
           }
         }}
         type="number"
-        containerStyle={{ marginBottom: "12px" }}
+        containerStyle={{ marginBottom: '12px' }}
       />
       <CheckboxListItem
         label="Modify Holding"
         value={modifyHolding}
         onChange={(value: boolean) => setModifHolding(value)}
-        containerStyle={{ paddingBottom: "6px" }}
+        containerStyle={{ paddingBottom: '6px' }}
       />
       <DateTimeListItem
-        label={"Datetime"}
+        label={'Datetime'}
         dateString={dateStr}
         timeString={timeStr}
         onChangeTime={(value) => {
