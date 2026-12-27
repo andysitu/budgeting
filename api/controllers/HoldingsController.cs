@@ -20,7 +20,7 @@ public class AddToHoldingDto
 {
     public decimal? shares { get; set; }
     public decimal? amount { get; set; }
-    public bool modify { get; set; } = true;
+    public bool modifyHolding { get; set; } = true;
     public bool settled { get; set; } = true;
     public string? name { get; set; }
     public string? description { get; set; }
@@ -201,14 +201,14 @@ public class HoldingsController : Controller
             Transaction t = new()
             {
                 Date = addToHoldingDto.date?.ToUniversalTime() ?? DateTime.UtcNow,
-                ModifiedHolding = addToHoldingDto.modify,
+                ModifiedHolding = addToHoldingDto.modifyHolding,
                 ToHoldingTransaction = destHoldingTransaction,
                 AppUserId = userId,
                 Name = addToHoldingDto.name ?? "",
                 Description = addToHoldingDto.description ?? "",
             };
 
-            if (addToHoldingDto.modify && addToHoldingDto.settled)
+            if (addToHoldingDto.modifyHolding && addToHoldingDto.settled)
             {
                 toHolding.Shares += shares;
             }
