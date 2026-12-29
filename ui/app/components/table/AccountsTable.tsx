@@ -221,8 +221,7 @@ const AccountsTable = forwardRef(function AccountsTable(
         field: 'shares',
         header: 'Shares',
         cellStyle: { width: '80px' },
-        render: (holding: Holding) =>
-          String(roundToDecimal(holding.shares)),
+        render: (holding: Holding) => String(roundToDecimal(holding.shares)),
       },
       {
         field: '',
@@ -370,6 +369,8 @@ const AccountsTable = forwardRef(function AccountsTable(
   const confirmTransferShares = async () => {
     if (selectedIdFromTransfer == null || selectedIdToTransfer == null) {
       return dispatch(addMessage('To and From accounts must be selected.'));
+    } else if (sharesToTransferFrom == 0 || sharesToTransferTo == 0) {
+      return dispatch(addMessage('Shares cannot be 0'));
     } else if (sharesToTransferFrom == '' || sharesToTransferTo == '') {
       return dispatch(addMessage('Shares to transfer must not be empty'));
     }
