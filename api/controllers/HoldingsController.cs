@@ -87,7 +87,11 @@ public class HoldingsController : Controller
             return NotFound();
         }
 
-        if (holdingTransferDto.from_shares <= 0)
+        if (fromHolding.Id == toHolding.Id)
+        {
+            return BadRequest("From and To holding are the same");
+        }
+        else if (holdingTransferDto.from_shares <= 0)
         {
             return BadRequest("Need a positive shares to transfer out of the holding");
         }
