@@ -26,6 +26,15 @@ interface TransactionViewProps {
   onUpdate: () => void;
 }
 
+const formatChangeText = (
+  oldValue: number,
+  newValue: number,
+  useDollar: boolean = false,
+) =>
+  oldValue == newValue
+    ? `${useDollar ? '$' : ''}${newValue}`
+    : `${useDollar ? '$' : ''}${oldValue} → ${useDollar ? '$' : ''}${newValue}`;
+
 function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [holdingHistory, setHoldingHistory] = useState<HoldingHistory[]>([]);
@@ -180,8 +189,8 @@ function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
   const inactiveRows = showTransactions(false);
 
   const historyRows = holdingHistory.map((history) => {
-    const oldTotal = history.old_shares * history.old_price;
-    const newTotal = history.new_shares * history.new_price;
+    const oldTotal = roundToDecimal(history.old_shares * history.old_price);
+    const newTotal = roundToDecimal(history.new_shares * history.new_price);
 
     return (
       <div
@@ -190,15 +199,30 @@ function TransactionView({ holding, onClose, onUpdate }: TransactionViewProps) {
           paddingBottom: '8px',
           marginBottom: '8px',
           borderBottom: '1px solid lightgray',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
         }}
       >
         <div>
-          {new Date(history.date).toLocaleString()}
-          {history.is_historical ? ' (historical entry)' : ''}
+          <div>
+            {`${formatChangeText(history.old_shares, history.new_shares)} ${
+              history.old_shares === 1 && history.new_shares === 1
+                ? 'share'
+                : 'shares'
+            } @ ${formatChangeText(history.old_price, history.new_price, true)}`}
+          </div>
+          <div style={{ color: 'dimgray', fontSize: '0.85em' }}>
+            {new Date(history.date).toLocaleString([], {
+              dateStyle: 'short',
+              timeStyle: 'short',
+            })}
+            {history.is_historical ? ' · Historical entry' : ''}
+          </div>
         </div>
-        <div>{`Shares: ${history.old_shares} to ${history.new_shares}`}</div>
-        <div>{`Price: ${history.old_price} to ${history.new_price}`}</div>
-        <div>{`Total: ${oldTotal} to ${newTotal}`}</div>
+        <div style={{ fontWeight: 'bold', whiteSpace: 'nowrap' }}>
+          {formatChangeText(oldTotal, newTotal)}
+        </div>
       </div>
     );
   });
